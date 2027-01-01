@@ -13,7 +13,7 @@ Checked 2027-01-01 on Windows 11 with .NET SDK 10.0.404 and 1v1.LOL 4.713.
 | Criterion | Command or action | Expected | Observed | Result |
 |---|---|---|---|---|
 | Starts from nothing | Start command in a copied folder with an empty NuGet cache | Answers HTTP, creates its database | Answered after 4 s, `1v1.db` created | PASS |
-| Automated tests | `dotnet test OneVOne.Tests` | All pass | 31 of 31 | PASS |
+| Automated tests | `dotnet test OneVOne.Tests` | All pass | 32 of 32 | PASS |
 | Accounts survive a restart | `Accounts_survive_a_restart` | Same id and name after restart | Same | PASS |
 | Fake login refused | `A_bad_ticket_gets_nowhere` | 401 over HTTP, refused on Photon | Both refused | PASS |
 | Boxes and rewards in the config | `Every_box_spin_and_reward...` | Everything can be handed out, or the sale is refused | 2 boxes and 7 bundles have missing contents and refuse | PASS |
@@ -134,6 +134,9 @@ The last two came from throwaway programs that load the game's DLLs, so they are
 | Play against OneVOne.Server | Logs in and joins a room | Logged in, connected to Photon, played on the Practice map at 131 to 154 fps | PASS |
 | No champions in the 4.630 shop | 0, with everything else still there | 14 slots removed, no other item missing, no day left empty. Checked in the config, not in the game | PASS |
 | No champions in 4.630 boxes | `Only_the_old_version_has_boxes_without_champions` | 460 champion drops before the fix, 0 after, and no box left empty. 4.720 still gets them. Not checked in the game | PASS |
+| Changing skin in the menu | The character changes right away | Before: the old one vanished and the loading circle never stopped. After: 5 of 5 switches showed in 0.1 to 0.8 s | PASS |
+| Neko Nova in the game | Shows and moves in the menu, locker and Practice | Idle, holding a rifle and running, at 132 fps. No exceptions after login | PASS |
+| Neko Nova on the server | `Neko_Nova_only_exists_in_the_old_version` | 4.630 gets her, 4.720 doesn't | PASS |
 | Online match between two 4.630 players | They see each other | Not tried | NOT RUN |
 | Buying, boxes, upgrades and match rewards | Work like in the newer version | Not tried | NOT RUN |
 | Build an exe | Starts, no pink shaders | Not tried | NOT RUN |
@@ -144,6 +147,7 @@ The last two came from throwaway programs that load the game's DLLs, so they are
 - The server sends 4.630 the last live config, minus the champions in its shop and boxes. The box art still shows champions. Values 4.630 doesn't know are skipped and logged as `[config]`.
 - Skins, weapons and pass rewards added after 4.630 are left out of its menus.
 - The build script leaves out `ShaderRestorer`, so custom shaders may be pink in an exe.
+- Opening the newer version takes Neko Nova off, because she only exists in 4.630. Her tail doesn't move on its own.
 - `patch` doesn't recognise the original 4.630 game yet, so only the Unity project points at the server.
 - Not recovered: the Crowdin translation plugin (missing from the shipped files), one font atlas image and the `SprintAbility` data.
 
@@ -153,3 +157,4 @@ The last two came from throwaway programs that load the game's DLLs, so they are
 - `verification/unity-4630-shop.png`, taken before the champions were removed
 - `verification/unity-4630-match.png`
 - `verification/unity-4630-animations.txt`
+- `verification/unity-4630-neko-nova.png`

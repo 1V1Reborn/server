@@ -50,7 +50,7 @@ public sealed class ServerTests : IAsyncLifetime
         return (response.StatusCode, JsonNode.Parse(await response.Content.ReadAsStringAsync()));
     }
 
-    static async Task<string> Login(string user) => (await Call(user, "player/login")).Body!["GeneralData"]!.Str("ID")!;
+    static async Task<string> Login(string user, string version = "v4720") => (await Call(user, "player/login", version: version)).Body!["GeneralData"]!.Str("ID")!;
 
     /// <summary>The bare minimum of a Photon client.</summary>
     sealed class Client : IDisposable
@@ -131,6 +131,27 @@ public sealed class ServerTests : IAsyncLifetime
     {
         foreach (var (version, old) in new[] { ("v4720", false), ("v4630", true), ("v4720", false) })
             Assert.Equal(old, (await Call("test-anna", "player/login", version: version)).Body!.Flag("NoChampions"));
+    }
+
+    [Fact]
+    public async Task Neko_Nova_only_exists_in_the_old_version()
+    {
+        const string nova = "lol.1v1.playerskins.pack.nekonova";
+        Task<(HttpStatusCode Status, JsonNode? Body)> Equip(string version) =>
+            Call("test-anna", "player/skins/character/equip/list", new() { ["skinId"] = nova }, version);
+        async Task<string> AsFriend(string version) => (await Call("test-ben", "friends/friendData", new() { ["ids"] = $"[\"{await Login("test-anna", "v4630")}\"]" }, version)).Body!.ToJsonString();
+
+        Assert.Equal(HttpStatusCode.OK, (await Equip("v4630")).Status);
+        var old = (await Call("test-anna", "player/login", version: "v4630")).Body!["Skins"]!;
+        Assert.Equal((nova, 1), (old.Str("EquippedCharacterSkin"), old.List("CharacterSkins").Count(id => (string?)id == nova)));
+        Assert.Contains(nova, await AsFriend("v4630"));
+        Assert.DoesNotContain(nova, await AsFriend("v4720"));
+        Assert.DoesNotContain(nova, (await Call("test-anna", "player/login")).Body!.ToJsonString());
+        Assert.Equal(HttpStatusCode.BadRequest, (await Equip("v4720")).Status);
+
+        var config = (await Call("test-anna", "remoteConfig/fetch")).Body!;
+        Assert.Contains(nova, (string)config["ProductsV8"]!);
+        Assert.DoesNotContain(nova, (string)config["ProductsV9"]!);
     }
 
     [Fact]

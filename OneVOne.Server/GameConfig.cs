@@ -8,6 +8,9 @@ namespace OneVOne;
 /// </summary>
 sealed class GameConfig
 {
+    /// <summary>A skin made for the 4.630 project. Newer versions have no model for her, so they never hear about her.</summary>
+    public const string NekoNova = "lol.1v1.playerskins.pack.nekonova";
+
     readonly JsonObject _all;
 
     readonly string _json;
@@ -29,6 +32,7 @@ sealed class GameConfig
         // 4.630 reads these two, which were emptied once everyone had moved to newer versions.
         _all["StoreSettingsV11"] = _all["StoreSettingsV12"]!.DeepClone();
         _all["ProductsV8"] = _all["ProductsV9"]!.DeepClone();
+        Edit("ProductsV8", config => config["skins_data"]![NekoNova] = new JsonObject { ["Name"] = "Neko Nova", ["Rarity"] = "Legendary" });
         // It's also from before champions, so its shop leaves out champions and the bundles that contain one.
         var bundles = Active("ProductsV8", "ProductsID")["bundle_packs_data"]!;
         Edit("StoreSettingsV11", config =>

@@ -99,6 +99,7 @@ sealed class Friends(Players players)
         {
             if (players.Find(id) is not { } other) continue;
             var skins = other.Obj("Skins");
+            if (!player.Flag("NoChampions")) Economy.ShowNekoNova(other, false);
             result[id] = new JsonObject
             {
                 ["Nickname"] = other.Obj("GeneralData").Str("Nickname"),

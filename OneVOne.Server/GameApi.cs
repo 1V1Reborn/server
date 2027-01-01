@@ -40,7 +40,9 @@ static class GameApi
             return Json(players.Update(id, player =>
             {
                 // 4.630 is from before champions. Set on every call, because both versions share the account.
-                player["NoChampions"] = request.HttpContext.Items["NoChampions"] is true;
+                var old = request.HttpContext.Items["NoChampions"] is true;
+                player["NoChampions"] = old;
+                Economy.ShowNekoNova(player, old);
                 return handle(player, fields)?.ToJsonString() ?? "null";
             }));
         });

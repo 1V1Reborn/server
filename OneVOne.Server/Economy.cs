@@ -65,6 +65,15 @@ sealed class Economy
         };
     }
 
+    /// <summary>Everyone on 4.630 has Neko Nova. Opening a newer version takes her off, because it can't draw her.</summary>
+    public static void ShowNekoNova(JsonObject player, bool show)
+    {
+        var skins = player.Obj("Skins");
+        if (show) { skins.List("CharacterSkins").AddOnce(GameConfig.NekoNova); return; }
+        skins.List("CharacterSkins").RemoveAll(id => (string?)id == GameConfig.NekoNova);
+        if (skins.Str("EquippedCharacterSkin") == GameConfig.NekoNova) skins["EquippedCharacterSkin"] = "lol.1v1.playerskins.pack.quick.default";
+    }
+
     /// <summary>Applies one reward. Boxes are opened on the spot, and their contents are remembered because the client asks for them afterwards.</summary>
     public void Give(JsonObject player, JsonNode reward, string tx)
     {
