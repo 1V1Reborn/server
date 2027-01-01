@@ -65,3 +65,7 @@ dotnet test OneVOne.Tests
 ## Where the data came from
 
 `Data/RemoteConfig.json` is the game's own config, saved in [Zordon1337's backend repo](https://github.com/Zordon1337/1v1.lol-custom-backend). `Data/UpgradeCosts.json` is from the game files. Both belong to the game's makers.
+
+## License
+
+[MIT](LICENSE). It covers the code here, not those two data files or the game pictures in `verification/`.
