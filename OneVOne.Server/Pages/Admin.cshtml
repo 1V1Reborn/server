@@ -1,0 +1,47 @@
+@page
+@model AdminModel
+@{ ViewData["Title"] = "Admin"; var players = Model.All.ToList(); }
+<header class="wrap short">
+    <a class="home" href="/">1V1Reborn</a>
+    <h1>Admin</h1>
+    <p>Only this PC can open this page.</p>
+</header>
+<main class="wrap">
+    @if (Model.Done != null) { <p class="note" role="status">@Model.Done</p> }
+    @if (Model.Problem != null) { <p class="note bad" role="alert">@Model.Problem</p> }
+    @if (players.Count == 0) { <p>No accounts yet. Start the game once and yours shows up here.</p> }
+    @foreach (var player in players)
+    {
+        var general = player.Obj("GeneralData");
+        var (id, name) = (general.Str("ID"), general.Str("Nickname"));
+        <section class="player" aria-label="@name">
+            <div class="top">
+                <h2>@name</h2>
+                <form method="post" asp-page-handler="Everything">
+                    <input type="hidden" name="id" value="@id">
+                    <button class="big"><span>Give everything</span></button>
+                </form>
+            </div>
+            <p>Every item at max level, the premium pass, and at least @Economy.Rich.ToString("N0") coins and tokens. You can't undo it.</p>
+            <dl>
+                @foreach (var (shelf, owned, total) in Model.Collection(player))
+                {
+                    <div><dt>@shelf</dt><dd>@owned of @total<meter max="@total" value="@owned" aria-hidden="true"></meter></dd></div>
+                }
+            </dl>
+            <div class="edit">
+                <form method="post" asp-page-handler="Name">
+                    <input type="hidden" name="id" value="@id">
+                    <label>Name <input name="name" value="@name" maxlength="20" required autocomplete="off"></label>
+                    <button><span>Save name</span></button>
+                </form>
+                <form method="post" asp-page-handler="Money">
+                    <input type="hidden" name="id" value="@id">
+                    <label>Coins <input name="coins" type="number" min="0" max="@AdminModel.MaxMoney" value="@general.Int("HardCurrency")" required></label>
+                    <label>Tokens <input name="tokens" type="number" min="0" max="@AdminModel.MaxMoney" value="@general.Int("LoLTokens")" required></label>
+                    <button><span>Save balance</span></button>
+                </form>
+            </div>
+        </section>
+    }
+</main>

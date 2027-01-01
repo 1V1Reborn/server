@@ -1,0 +1,22 @@
+[probe] 5s scene=InitialScene fps=Infinity
+[probe] waiting for _didShowAgeGateWindow, _didGetRemoteConfig, _didSignIn, _didInitFirebase, _didGetPlayerInfo, _didGetChallengesInfo, _didGetAvailableRegions, _didConnectToPhoton, _didValidateRegion, _didInitServerClock, _didFinishAddressableDownload, _didInitializeLocalization, _didFinishAgeGate, _didAcceptPrivacy, _didLoadMainScene
+[probe] clock ready=False
+[probe] photon PeerCreated server=MasterServer region= protocol=Tcp cause=None
+[probe] 17s scene=InitialScene fps=541
+[probe] waiting for _didShowAgeGateWindow, _didGetChallengesInfo, _didLoadMainScene
+[probe] clock ready=True
+[probe] photon ConnectedToMasterServer server=MasterServer region=eu protocol=Tcp cause=None
+[probe] 37s scene=InitialScene fps=94
+[probe] waiting for _didShowAgeGateWindow, _didGetChallengesInfo, _didLoadMainScene
+[probe] clock ready=True
+[probe] photon ConnectedToMasterServer server=MasterServer region=eu protocol=Tcp cause=None
+[probe] active scene  -> MainMenu
+[probe] 49s scene=MainMenu fps=143
+[probe] clock ready=True
+[probe] photon ConnectedToMasterServer server=MasterServer region=eu protocol=Tcp cause=None
+[probe] 61s scene=MainMenu fps=148
+[probe] clock ready=True
+[probe] photon ConnectedToMasterServer server=MasterServer region=eu protocol=Tcp cause=None
+[probe] 73s scene=MainMenu fps=135
+[probe] clock ready=True
+[probe] photon ConnectedToMasterServer server=MasterServer region=eu protocol=Tcp cause=None

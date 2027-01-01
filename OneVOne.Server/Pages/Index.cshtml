@@ -1,0 +1,49 @@
+@page
+@inject Players Players
+@inject PhotonServer Photon
+@{
+    ViewData["Title"] = "1v1.LOL server";
+    var (online, rooms) = Photon.Count();
+    string Plural(int count, string one, string many) => count == 1 ? $"1 {one}" : $"{count} {many}";
+    var ranking = Players.All().OrderByDescending(Economy.Trophies).Take(50).ToList();
+}
+<header class="wrap lobby">
+    <div>
+        <h1>1V1Reborn</h1>
+        <p>1v1.LOL shut down. This server keeps it playable.</p>
+    </div>
+    <svg viewBox="-40 -75 560 530" aria-hidden="true">
+        <defs><radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="238" cy="325" rx="275" ry="118" fill="url(#glow)"/>
+        <g stroke="#6473cf" stroke-width="3" stroke-linejoin="round">
+            <path d="M300 70 170 135V5L300-60Z" fill="#a9b6fb"/>
+            <path d="M300 70 430 135V5L300-60Z" fill="#8c9bf0"/>
+            <path d="M300 200 430 135 300 70 170 135Z" fill="#c9d2ff"/>
+            <path d="M430 265 300 330V200L430 135Z" fill="#7b8ae4"/>
+            <path d="M170 395 300 330V200Z" fill="#7b8ae4"/>
+            <path d="M170 395 40 330 170 135 300 200Z" fill="#b6c1ff"/>
+            <path d="M235 298 105 233M235 103V-28M365 102V-28M430 70 300 5 170 70M365 297V168M430 200 300 265" fill="none" stroke-opacity=".5" stroke-width="2"/>
+        </g>
+    </svg>
+    <div class="play">
+        <p class="mode"><span><strong>@(online == 0 ? "Nobody's playing" : Plural(online, "player", "players") + " online")</strong>@Plural(rooms, "match", "matches") going</span></p>
+        @if (AdminModel.IsLocal(HttpContext)) { <a class="button" href="/admin"><span>Open admin</span></a> }
+    </div>
+</header>
+<main class="wrap">
+    <h2>Ranking</h2>
+    @if (ranking.Count == 0) { <p>No accounts yet. Start the game once and you're first.</p> }
+    else
+    {
+        <table>
+            <thead><tr><th scope="col">Place</th><th scope="col">Player</th><th scope="col">Trophies</th><th scope="col">Wins</th><th scope="col">Kills</th></tr></thead>
+            <tbody>
+                @for (var i = 0; i < ranking.Count; i++)
+                {
+                    var stats = ranking[i].Obj("GeneralData").Obj("Stats");
+                    <tr><td>@(i + 1)</td><th scope="row">@ranking[i].Obj("GeneralData").Str("Nickname")</th><td>@Economy.Trophies(ranking[i]).ToString("N0")</td><td>@stats.Obj("Victories").Sum(mode => stats.Obj("Victories").Int(mode.Key))</td><td>@stats.Int("TotalKills")</td></tr>
+                }
+            </tbody>
+        </table>
+    }
+</main>

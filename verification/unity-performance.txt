@@ -1,0 +1,125 @@
+Speed and memory of the exe, 1280x720, lowest quality, one game at a time. cpu is percent of one core.
+
+## Before: old exe
+[base2]
+  boot 2.53 s, NVIDIA GeForce RTX 2050, jobs LegacyJobified, gc incremental False
+  menu 10.93 s, scene MainMenu, quality 0, 1280x720, cap 300
+  end menu-uncapped: avg 319.4 fps, 1% low 208.8 fps, median 3.07 ms, p99 4.18 ms, max 7.9 ms, sd 0.32 ms, frames 3833, gcs 0, draws 113, setpass 93, tris 10314
+  end menu-144: avg 143.5 fps, 1% low 113.7 fps, median 6.94 ms, p99 7.51 ms, max 11.3 ms, sd 0.23 ms, frames 1148, gcs 0, draws 113, setpass 93, tris 8146
+    private 2600 MB, working set 1379 MB, cpu 111%, gpu 8%, video memory 1177 MB
+  map 2.80 s, scene BR_Western, player True
+  end map-uncapped: avg 539.7 fps, 1% low 279.0 fps, median 1.79 ms, p99 2.93 ms, max 17.5 ms, sd 0.39 ms, frames 8096, gcs 0, draws 525, setpass 92, tris 72771
+  end map-144: avg 143.9 fps, 1% low 138.5 fps, median 6.94 ms, p99 7.07 ms, max 7.6 ms, sd 0.03 ms, frames 1152, gcs 0, draws 512, setpass 61, tris 61438
+    private 1498 MB, working set 1188 MB, cpu 91%, gpu 13%, video memory 392 MB
+  gc: 3 collections in 55 frames, longest frame 54.2 ms
+[gc-before]
+  boot 2.48 s, NVIDIA GeForce RTX 2050, jobs LegacyJobified, gc incremental False
+  menu 11.02 s, scene MainMenu, quality 0, 1280x720, cap 300
+  end menu-uncapped: avg 326.6 fps, 1% low 218.9 fps, median 2.98 ms, p99 4.07 ms, max 10.9 ms, sd 0.31 ms, frames 3920, gcs 0, draws 113, setpass 93, tris 10395
+  end menu-144: avg 143.9 fps, 1% low 135.2 fps, median 6.94 ms, p99 7.13 ms, max 8.0 ms, sd 0.05 ms, frames 1151, gcs 0, draws 113, setpass 93, tris 8149
+    private 2672 MB, working set 1483 MB, cpu 104%, gpu 12%, video memory 1177 MB
+  map 2.74 s, scene BR_Western, player True
+  end map-uncapped: avg 554.3 fps, 1% low 336.5 fps, median 1.78 ms, p99 2.49 ms, max 16.4 ms, sd 0.30 ms, frames 8316, gcs 0, draws 517, setpass 91, tris 71998
+  end map-144: avg 143.9 fps, 1% low 136.9 fps, median 6.94 ms, p99 7.08 ms, max 7.8 ms, sd 0.04 ms, frames 1152, gcs 0, draws 512, setpass 61, tris 61537
+    private 1573 MB, working set 1311 MB, cpu 103%, gpu 10%, video memory 392 MB
+  gc: 3 collections in 872 frames, longest frame 55.4 ms
+
+## After: new exe, with Spotify and Discord using 1.7 to 1.8 cores (final1 also overlapped with file searches)
+[final1]
+  boot 3.50 s, NVIDIA GeForce RTX 2050, jobs LegacyJobified, gc incremental False
+  menu 11.09 s, scene MainMenu, quality 0, 1280x720, cap 300
+  end menu-uncapped: avg 352.5 fps, 1% low 230.7 fps, median 2.79 ms, p99 3.83 ms, max 7.3 ms, sd 0.34 ms, frames 4231, gcs 0, draws 113, setpass 93, tris 10733
+  end menu-144: avg 143.8 fps, 1% low 131.8 fps, median 6.94 ms, p99 7.22 ms, max 8.7 ms, sd 0.08 ms, frames 1151, gcs 0, draws 113, setpass 93, tris 8142
+    private 1474 MB, working set 1334 MB, cpu 108%, gpu 4%, video memory 430 MB
+  map 2.50 s, scene BR_Western, player True
+  end map-uncapped: avg 366.9 fps, 1% low 195.9 fps, median 2.68 ms, p99 3.95 ms, max 22.1 ms, sd 0.54 ms, frames 5504, gcs 0, draws 511, setpass 90, tris 68938
+  end map-144: avg 143.8 fps, 1% low 135.8 fps, median 6.95 ms, p99 7.17 ms, max 8.5 ms, sd 0.06 ms, frames 1151, gcs 0, draws 511, setpass 61, tris 61387
+    private 1417 MB, working set 1337 MB, cpu 136%, gpu 4%, video memory 356 MB
+  gc: 3 collections in 852 frames, longest frame 74.5 ms
+[final2]
+  boot 2.61 s, NVIDIA GeForce RTX 2050, jobs LegacyJobified, gc incremental False
+  menu 9.83 s, scene MainMenu, quality 0, 1280x720, cap 300
+  end menu-uncapped: avg 323.3 fps, 1% low 207.5 fps, median 3.03 ms, p99 4.33 ms, max 6.5 ms, sd 0.44 ms, frames 3881, gcs 0, draws 113, setpass 93, tris 10366
+  end menu-144: avg 143.9 fps, 1% low 136.7 fps, median 6.94 ms, p99 7.08 ms, max 7.9 ms, sd 0.04 ms, frames 1152, gcs 0, draws 113, setpass 93, tris 8144
+    private 1472 MB, working set 1158 MB, cpu 127%, gpu 4%, video memory 430 MB
+  map 2.43 s, scene BR_Western, player True
+  end map-uncapped: avg 371.7 fps, 1% low 198.3 fps, median 2.63 ms, p99 3.96 ms, max 27.3 ms, sd 0.58 ms, frames 5577, gcs 0, draws 516, setpass 91, tris 69691
+  end map-144: avg 143.9 fps, 1% low 137.0 fps, median 6.94 ms, p99 7.10 ms, max 7.6 ms, sd 0.04 ms, frames 1152, gcs 0, draws 508, setpass 61, tris 61024
+    private 1407 MB, working set 1198 MB, cpu 109%, gpu 4%, video memory 356 MB
+  gc: 3 collections in 855 frames, longest frame 67.1 ms
+[final3]
+  boot 2.55 s, NVIDIA GeForce RTX 2050, jobs LegacyJobified, gc incremental False
+  menu 8.77 s, scene MainMenu, quality 0, 1280x720, cap 300
+  end menu-uncapped: avg 367.8 fps, 1% low 207.8 fps, median 2.65 ms, p99 4.10 ms, max 7.9 ms, sd 0.44 ms, frames 4414, gcs 0, draws 113, setpass 93, tris 10928
+  end menu-144: avg 143.9 fps, 1% low 135.0 fps, median 6.94 ms, p99 7.21 ms, max 7.7 ms, sd 0.05 ms, frames 1151, gcs 0, draws 113, setpass 93, tris 8148
+    private 1471 MB, working set 1120 MB, cpu 103%, gpu 4%, video memory 430 MB
+  map 2.43 s, scene BR_Western, player True
+  end map-uncapped: avg 342.5 fps, 1% low 168.9 fps, median 2.86 ms, p99 4.40 ms, max 26.0 ms, sd 0.64 ms, frames 5139, gcs 0, draws 518, setpass 91, tris 69607
+  end map-144: avg 143.7 fps, 1% low 125.5 fps, median 6.94 ms, p99 7.22 ms, max 9.2 ms, sd 0.12 ms, frames 1150, gcs 0, draws 510, setpass 61, tris 61224
+    private 1408 MB, working set 1154 MB, cpu 112%, gpu 4%, video memory 356 MB
+  gc: 3 collections in 852 frames, longest frame 68.9 ms
+
+## New exe, Spotify paused, other apps still using about 1 core
+[quiet1]
+  boot 2.53 s, NVIDIA GeForce RTX 2050, jobs LegacyJobified, gc incremental False
+  menu 8.54 s, scene MainMenu, quality 0, 1280x720, cap 300
+  end menu-uncapped: avg 439.8 fps, 1% low 231.9 fps, median 2.19 ms, p99 3.44 ms, max 6.8 ms, sd 0.37 ms, frames 5279, gcs 0, draws 113, setpass 93, tris 11721
+  end menu-144: avg 143.8 fps, 1% low 131.8 fps, median 6.94 ms, p99 7.16 ms, max 8.5 ms, sd 0.08 ms, frames 1151, gcs 0, draws 113, setpass 93, tris 8140
+  map 2.28 s, scene BR_Western, player True
+  end map-uncapped: avg 461.2 fps, 1% low 158.0 fps, median 2.02 ms, p99 4.33 ms, max 29.8 ms, sd 0.73 ms, frames 6918, gcs 0, draws 512, setpass 90, tris 65884
+  end map-144: avg 143.8 fps, 1% low 133.4 fps, median 6.94 ms, p99 7.15 ms, max 8.1 ms, sd 0.06 ms, frames 1151, gcs 0, draws 424, setpass 53, tris 50509
+  gc: 3 collections in 848 frames, longest frame 61.7 ms
+  menu-144: private 1470 MB, working set 1111 MB, cpu 93%, video memory 430 MB
+  map-144: private 1418 MB, working set 1166 MB, cpu 112%, video memory 356 MB
+
+## New exe, same map, second by second, other apps using 1 to 2.5 cores. The physics code is unchanged, so its time shows how fast the PC was
+  sec 0: fps 483, median 2.04, p99 2.87, max 3.2, canvas 0.468, physics 0.072
+  sec 1: fps 470, median 2.06, p99 2.93, max 7.9, canvas 0.485, physics 0.073
+  sec 2: fps 464, median 2.10, p99 3.06, max 4.0, canvas 0.494, physics 0.075
+  sec 3: fps 449, median 2.18, p99 3.24, max 3.6, canvas 0.503, physics 0.077
+  sec 4: fps 415, median 2.33, p99 3.25, max 21.6, canvas 0.417, physics 0.077
+  sec 5: fps 437, median 2.15, p99 3.40, max 23.1, canvas 0.196, physics 0.080
+  sec 6: fps 466, median 2.08, p99 3.15, max 8.3, canvas 0.186, physics 0.074
+  sec 7: fps 481, median 2.02, p99 3.26, max 3.7, canvas 0.163, physics 0.071
+  sec 8: fps 456, median 2.13, p99 3.05, max 3.2, canvas 0.171, physics 0.076
+  sec 9: fps 461, median 2.10, p99 3.23, max 3.5, canvas 0.169, physics 0.076
+  sec 10: fps 466, median 2.09, p99 3.14, max 3.6, canvas 0.164, physics 0.072
+  sec 11: fps 450, median 2.18, p99 3.25, max 3.5, canvas 0.169, physics 0.077
+  sec 12: fps 476, median 2.04, p99 3.24, max 4.0, canvas 0.165, physics 0.071
+  sec 13: fps 410, median 2.24, p99 7.86, max 18.0, canvas 0.185, physics 0.087
+  sec 14: fps 423, median 2.25, p99 5.45, max 9.4, canvas 0.180, physics 0.086
+  sec 15: fps 474, median 2.06, p99 3.09, max 3.4, canvas 0.169, physics 0.073
+  sec 16: fps 437, median 2.16, p99 4.06, max 4.9, canvas 0.178, physics 0.085
+  sec 17: fps 515, median 1.89, p99 2.76, max 3.1, canvas 0.160, physics 0.067
+  sec 18: fps 515, median 1.89, p99 2.86, max 3.0, canvas 0.156, physics 0.066
+  sec 19: fps 452, median 2.15, p99 3.26, max 3.9, canvas 0.180, physics 0.078
+  sec 20: fps 418, median 2.30, p99 4.15, max 11.1, canvas 0.191, physics 0.091
+  sec 21: fps 488, median 1.96, p99 3.11, max 3.8, canvas 0.176, physics 0.078
+  sec 22: fps 482, median 2.00, p99 3.02, max 3.4, canvas 0.176, physics 0.078
+  sec 23: fps 469, median 2.09, p99 3.15, max 3.5, canvas 0.162, physics 0.075
+  sec 24: fps 454, median 2.13, p99 3.18, max 4.0, canvas 0.161, physics 0.079
+  sec 25: fps 462, median 2.11, p99 3.18, max 3.5, canvas 0.165, physics 0.073
+  sec 26: fps 464, median 2.11, p99 3.13, max 3.2, canvas 0.169, physics 0.076
+  sec 27: fps 457, median 2.14, p99 3.14, max 3.8, canvas 0.171, physics 0.079
+  sec 28: fps 492, median 1.96, p99 3.03, max 3.4, canvas 0.158, physics 0.072
+  sec 29: fps 485, median 2.00, p99 3.05, max 3.2, canvas 0.161, physics 0.073
+
+## Same run, new exe: 2 Trophy Road tiles, then all 74, then 2 again
+[func-final]
+  boot 2.55 s, NVIDIA GeForce RTX 2050, jobs LegacyJobified, gc incremental False
+  menu 8.76 s, scene MainMenu, quality 0, 1280x720, cap 300
+  tiles 2
+  end few: avg 382.0 fps, 1% low 227.5 fps, median 2.53 ms, p99 3.73 ms, max 7.5 ms, sd 0.40 ms, frames 3056, gcs 0, draws 113, setpass 93, tris 11039
+  scroll to 40: x -25900, stopped after 4.09 s, tiles 74, active 74, distinct 74
+  scroll to 10: x -6000, stopped after 1.04 s, tiles 74, active 74, distinct 74
+  tiles 74
+  end all: avg 275.3 fps, 1% low 194.3 fps, median 3.59 ms, p99 4.62 ms, max 7.7 ms, sd 0.35 ms, frames 2203, gcs 0, draws 114, setpass 93, tris 9701
+  tiles 2
+  end few-again: avg 357.3 fps, 1% low 222.9 fps, median 2.74 ms, p99 3.94 ms, max 7.4 ms, sd 0.37 ms, frames 2859, gcs 0, draws 113, setpass 93, tris 10697
+
+## Chat after a server restart, 25 s
+old exe: 854 refused logins, 605 thread errors, 454 threads
+new code: 8 refused logins, 0 thread errors, 109 threads
+
+## Score screen glow in Clash_Western, opacity over time
+0.0s=1.00 0.3s=1.00 0.5s=1.00 0.8s=1.00 1.0s=1.00 1.3s=1.00 1.5s=1.00 1.8s=0.31 2.0s=0.00 2.3s=0.00 2.5s=0.00 2.8s=0.00 3.0s=0.00 3.3s=0.00 3.5s=0.00 3.8s=0.00 4.0s=0.00 4.3s=0.00 4.5s=0.00 4.8s=0.00 5.0s=0.00 5.3s=0.00 5.5s=0.00 5.8s=0.00 6.0s=0.00 6.3s=0.00 6.5s=0.00 6.8s=0.00 7.0s=0.00 7.3s=0.00 7.5s=0.00 7.8s=0.00

@@ -1,0 +1,5 @@
+bin/
+obj/
+*.db*
+1v1-archive/
+1v1-unity/

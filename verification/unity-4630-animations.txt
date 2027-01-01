@@ -1,0 +1,21 @@
+4.630 before the masks were restored:
+[animation] PolyPlayer(Clone) Unarmed: legs swing 3 degrees standing, 84 running PASS
+[animation] PolyPlayer(Clone) IdlePickaxe: legs swing 5 degrees standing, 5 running FAIL
+[animation] PolyPlayer(Clone) IdlePistol: legs swing 0 degrees standing, 0 running FAIL
+[animation] PolyPlayer(Clone) IdleRifle: legs swing 0 degrees standing, 0 running FAIL
+[animation] PolyPlayer(Clone) IdleShotgun: legs swing 0 degrees standing, 0 running FAIL
+[animation] BasicZombie(Clone) Unarmed: legs swing 3 degrees standing, 84 running PASS
+[animation] BasicZombie(Clone) IdlePickaxe: legs swing 5 degrees standing, 5 running FAIL
+[animation] BasicZombie(Clone) IdleRifle: legs swing 0 degrees standing, 0 running FAIL
+[animation] BasicZombie(Clone) IdleShotgun: legs swing 0 degrees standing, 0 running FAIL
+
+After:
+[animation] PolyPlayer(Clone) Unarmed: legs swing 3 degrees standing, 84 running PASS
+[animation] PolyPlayer(Clone) IdlePickaxe: legs swing 3 degrees standing, 84 running PASS
+[animation] PolyPlayer(Clone) IdlePistol: legs swing 3 degrees standing, 84 running PASS
+[animation] PolyPlayer(Clone) IdleRifle: legs swing 3 degrees standing, 84 running PASS
+[animation] PolyPlayer(Clone) IdleShotgun: legs swing 3 degrees standing, 84 running PASS
+[animation] BasicZombie(Clone) Unarmed: legs swing 3 degrees standing, 84 running PASS
+[animation] BasicZombie(Clone) IdlePickaxe: legs swing 3 degrees standing, 84 running PASS
+[animation] BasicZombie(Clone) IdleRifle: legs swing 3 degrees standing, 84 running PASS
+[animation] BasicZombie(Clone) IdleShotgun: legs swing 3 degrees standing, 84 running PASS

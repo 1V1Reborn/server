@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] | 1V1Reborn</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f2a46' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffc000' d='M4 27 20 5l8 3-4 17z'/%3E%3C/svg%3E">
+    <style>
+        /* Colours from the 4.630 menu. */
+        :root { --plate: #1f2a46; --well: #131b30; --line: #7c90c4; --play: #ffc000; --ink: #131b30; --sky: #48d2ea; --deep: #2f93cc; --slant: -8deg; }
+        * { box-sizing: border-box; margin: 0; }
+        html { background: var(--deep); }
+        body { position: relative; isolation: isolate; min-height: 100vh; color: #fff; font: 1.0625rem/1.5 "Segoe UI", system-ui, sans-serif;
+            background: radial-gradient(60rem 38rem at 50% 12rem, var(--sky), var(--deep)) no-repeat; }
+        body::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 46rem; mask-image: linear-gradient(#000 40%, transparent);
+            background: linear-gradient(108deg, transparent 12%, #ffffff2b 12% 19%, transparent 19% 27%, #ffffff1c 27% 30%, transparent 30% 62%, #ffffff24 62% 71%, transparent 71% 78%, #ffffff1a 78% 81%, transparent 81%); }
+        h1, h2, button, .button, .home, .mode strong { font-family: "Segoe UI Black", "Segoe UI", system-ui, sans-serif; font-weight: 900; line-height: 1.1; }
+        .wrap { width: min(66rem, 100% - 2.5rem); margin-inline: auto; }
+        main { padding-block: 1rem 4rem; }
+        p { max-width: 65ch; }
+
+        .lobby { display: grid; grid-template-columns: 1fr 26rem; align-items: center; gap: 1rem 2rem; padding-block: 2.5rem 1.5rem; color: var(--ink); }
+        .lobby h1 { font-size: clamp(2.9rem, 8.5vw, 5.75rem); letter-spacing: -.03em; margin-bottom: 1rem; }
+        .lobby p { font-size: 1.25rem; font-weight: 600; }
+        .lobby svg { width: 100%; height: auto; }
+        .play { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: end; gap: .6rem; }
+        .mode { display: grid; align-content: center; min-height: 5rem; padding: .7rem 2rem; transform: skewX(var(--slant)); background: var(--plate); color: var(--play); }
+        .mode span { transform: skewX(calc(var(--slant) * -1)); }
+        .mode strong { display: block; color: #fff; font-size: 1.375rem; }
+        .short { padding-block: 1.25rem 1rem; color: var(--ink); }
+        .short h1 { font-size: 2.75rem; }
+        .short p { margin-top: .4rem; font-weight: 600; }
+        .home { display: inline-block; padding-block: .75rem; color: inherit; font-size: 1.125rem; }
+
+        button, .button { transform: skewX(var(--slant)); display: inline-grid; place-items: center; min-height: 2.75rem; padding: .6rem 1.5rem; border: 0; background: #2d5fc4; color: #fff; font-size: 1.0625rem; text-decoration: none; cursor: pointer; }
+        button span, .button span { transform: skewX(calc(var(--slant) * -1)); }
+        button:hover { background: #244fa6; }
+        .big, .button { background: linear-gradient(100deg, var(--play) 64%, #ffd24a 64%); color: var(--ink); }
+        .big:hover, .button:hover { background: #ffd24a; }
+        .big { min-height: 3.75rem; font-size: 1.375rem; }
+        .button { min-height: 5rem; padding-inline: 2.75rem; font-size: 1.875rem; }
+        :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .lobby :focus-visible, .short :focus-visible { outline-color: var(--ink); }
+
+        h2 { font-size: 1.875rem; overflow-wrap: anywhere; }
+        main > h2 { color: var(--ink); }
+        main > p { padding: 1rem 1.25rem; background: var(--plate); max-width: none; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0 .45rem; font-variant-numeric: tabular-nums; }
+        th, td { padding: .85rem 1.5rem; text-align: right; }
+        th:nth-child(-n+2), td:first-child { text-align: left; }
+        thead th { padding-block: .3rem; color: var(--ink); }
+        tbody tr { background: var(--plate); clip-path: polygon(.6rem 0, 100% 0, calc(100% - .6rem) 100%, 0 100%); }
+        tbody th { width: 50%; overflow-wrap: anywhere; }
+        tbody td:nth-child(3) { color: var(--play); font-weight: 700; }
+        tbody tr:first-child { background: linear-gradient(100deg, var(--play) 64%, #ffd24a 64%); color: var(--ink); }
+        tbody tr:first-child td { color: inherit; font-weight: 700; }
+
+        main > .note { margin-bottom: 1.25rem; background: #c9f5b4; color: #123a08; font-weight: 600; }
+        main > .bad { background: #ffd9d6; color: #7a1009; }
+        .player { background: var(--plate); padding: 1.75rem; margin-bottom: 1.25rem; }
+        .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+        dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.25rem; margin-block: 1.75rem; }
+        dt { color: #c3cfee; }
+        dd { margin: 0; font-weight: 700; }
+        meter { display: block; width: 100%; height: .6rem; margin-top: .3rem; appearance: none; border: 0; background: var(--well); }
+        meter::-webkit-meter-inner-element { display: block; height: .6rem; }
+        meter::-webkit-meter-bar { height: .6rem; border: 0; border-radius: 0; background: var(--well); }
+        meter::-webkit-meter-optimum-value { background: var(--play); }
+        meter::-moz-meter-bar { background: var(--play); }
+        .edit { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; }
+        .edit form { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+        label { display: grid; gap: .3rem; font-weight: 600; }
+        input { width: 11rem; max-width: 100%; min-height: 2.75rem; padding: .5rem .7rem; border: 2px solid var(--line); background: var(--well); color: inherit; color-scheme: dark; font: inherit; font-weight: 400; }
+
+        @@media (max-width: 48rem) {
+            .lobby { grid-template-columns: 1fr; padding-top: 2rem; }
+            .lobby svg { width: min(17rem, 80%); margin-inline: auto; }
+            .play { padding-inline: .5rem; }
+            .play > * { flex: 1 1 100%; }
+            table { font-size: .9375rem; }
+            th, td { padding: .75rem .35rem; }
+            th:first-child, td:first-child { padding-left: .9rem; }
+            th:last-child, td:last-child { padding-right: .9rem; }
+            dl { grid-template-columns: 1fr 1fr; }
+            .player { padding: 1.25rem; }
+            .edit form, .edit label, .edit input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+@RenderBody()
+</body>
+</html>

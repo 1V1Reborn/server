@@ -1,0 +1,18 @@
+PASS both clients reach the master server
+PASS no match when nobody is waiting
+PASS first client creates a room
+PASS second client is matched into it
+PASS they see each other's user ids
+PASS host is the first player
+PASS a mixed payload arrives intact
+PASS receiver group All includes the sender
+PASS room properties sync
+PASS player properties sync
+PASS leaving hands over the host
+PASS the leaver is back on the master server
+PASS and can rejoin by name
+PASS both chat clients connect
+PASS a friend's status shows up
+PASS a private message arrives
+PASS going offline shows up
+PASS still connected after 4 s idle (ping 0 ms)
