@@ -48,6 +48,29 @@ public class EconomyTests
         Assert.Equal(current.Count(day => day.Count > 0), old.Count(day => day.Count > 0));
     }
 
+    [Theory]
+    [InlineData(true)] // 4.630
+    [InlineData(false)]
+    public void Only_the_old_version_has_boxes_without_champions(bool old)
+    {
+        // These two have missing contents in every version.
+        string[] broken = ["lol.1v1.lolbox.supreme_seeker_chance", "lol.1v1.lolbox.capsule_allcards_new"];
+        var champions = 0;
+        foreach (var box in Config.Active("LootBoxesGachaV2", "LootBoxesGachaId").Obj("LootBoxes").Select(b => b.Key).Except(broken))
+            for (var i = 0; i < 10; i++)
+            {
+                var player = NewPlayer.Create("me");
+                // With one champion owned, boxes can also give cards for it.
+                player.Obj("Champions").Obj("OwnedChampions").TryAdd("lol.1v1.champions.quick", new JsonObject { ["Level"] = 0 });
+                player["NoChampions"] = old;
+                _economy.Give(player, new JsonObject { ["RewardType"] = "Product", ["ProductID"] = box }, "tx");
+                var rewards = _economy.RememberedBox(player, "tx", box);
+                Assert.True(rewards.Count > 0, $"{box} was empty");
+                champions += rewards.Count(r => r!.Str("ProductID")?.StartsWith("lol.1v1.champions.") == true);
+            }
+        if (old) Assert.Equal(0, champions); else Assert.NotEqual(0, champions);
+    }
+
     [Fact]
     public void Giving_everything_leaves_nothing_to_unlock()
     {

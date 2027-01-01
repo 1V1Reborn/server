@@ -40,10 +40,10 @@ public sealed class ServerTests : IAsyncLifetime
         File.Delete(_database);
     }
 
-    static async Task<(HttpStatusCode Status, JsonNode? Body)> Call(string user, string path, Dictionary<string, string>? form = null)
+    static async Task<(HttpStatusCode Status, JsonNode? Body)> Call(string user, string path, Dictionary<string, string>? form = null, string version = "v4720")
     {
         using var http = new HttpClient();
-        using var request = new HttpRequestMessage(form == null ? HttpMethod.Get : HttpMethod.Post, $"http://{Host}:{GameApi.Port}/v4720_{path}");
+        using var request = new HttpRequestMessage(form == null ? HttpMethod.Get : HttpMethod.Post, $"http://{Host}:{GameApi.Port}/{version}_{path}");
         request.Headers.Add("auth-token", user);
         if (form != null) request.Content = new FormUrlEncodedContent(form);
         using var response = await http.SendAsync(request);
@@ -124,6 +124,13 @@ public sealed class ServerTests : IAsyncLifetime
         using var http = new HttpClient();
         using var response = await http.GetAsync($"http://{Host}:{GameApi.Port}/{version}_userSettings/time");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Switching_versions_switches_champions_off_and_on()
+    {
+        foreach (var (version, old) in new[] { ("v4720", false), ("v4630", true), ("v4720", false) })
+            Assert.Equal(old, (await Call("test-anna", "player/login", version: version)).Body!.Flag("NoChampions"));
     }
 
     [Fact]

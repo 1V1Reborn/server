@@ -30,7 +30,11 @@ static class Server
         app.Use(async (context, next) =>
         {
             // Every call carries the client version in front, like /v4720_player/login or /v4630_player/login.
-            if (context.Request.Path.Value is { } path) context.Request.Path = Regex.Replace(path, "^/v[0-9]+_", "/");
+            if (context.Request.Path.Value is { } path)
+            {
+                context.Items["NoChampions"] = path.StartsWith("/v4630_");
+                context.Request.Path = Regex.Replace(path, "^/v[0-9]+_", "/");
+            }
             try
             {
                 await next();

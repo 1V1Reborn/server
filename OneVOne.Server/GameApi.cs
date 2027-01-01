@@ -37,7 +37,12 @@ static class GameApi
             var id = players.FromToken(request.Headers["auth-token"]) ?? throw new ApiError(401, "Steam login failed");
             if (request.HttpContext.Connection.RemoteIpAddress is { } address) players.LastAddress[id] = address;
             var fields = new Fields(request, request.HasFormContentType ? await request.ReadFormAsync() : null);
-            return Json(players.Update(id, player => handle(player, fields)?.ToJsonString() ?? "null"));
+            return Json(players.Update(id, player =>
+            {
+                // 4.630 is from before champions. Set on every call, because both versions share the account.
+                player["NoChampions"] = request.HttpContext.Items["NoChampions"] is true;
+                return handle(player, fields)?.ToJsonString() ?? "null";
+            }));
         });
 
         app.MapGet("/remoteConfig/fetch", () => Json(config.Json(seasons.Pass())));

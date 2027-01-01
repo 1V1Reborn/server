@@ -179,12 +179,14 @@ sealed class Economy
             pool = _boxes["Pools"]![name]?.AsArray()
                 ?? (_boxes["PoolsWithWeights"]![name]?.AsArray() is { } weighted ? Pick([.. weighted.Nodes], p => p!.Number("Weight"))!["Pool"]!.AsArray() : null);
         var allowLocked = box.Flag("IncludeLockedItems") || box.Flag("IncludeLockedItemsInPools");
-        return [.. (pool ?? []).Select(item => (string)item!).Where(id => (allowLocked || !locked.Contains(id)) && (box.Flag("IncludeOwnedItemsInPools") || !Owns(player, id)))];
+        return [.. (pool ?? []).Select(item => (string)item!).Where(id => !(player.Flag("NoChampions") && id.StartsWith("lol.1v1.champions.")) && (allowLocked || !locked.Contains(id)) && (box.Flag("IncludeOwnedItemsInPools") || !Owns(player, id)))];
     }
 
     JsonArray OpenBox(JsonObject player, string id, int level, string tx)
     {
-        var box = BoxConfig(id);
+        var noChampions = player.Flag("NoChampions");
+        // This one holds nothing but champions, so it gives a Supreme Box's contents instead.
+        var box = BoxConfig(noChampions && id == "lol.1v1.lolbox.mystery_champion" ? "lol.1v1.lolbox.supreme" : id);
         var locked = LockedEquipment(player);
         var rewards = new JsonArray();
         foreach (var content in box.List("Contents"))
@@ -193,7 +195,8 @@ sealed class Economy
             var config = Configuration(Pick([.. content!.List("Distribution").Nodes], d => d!.Number("Weight"))!, level);
             if (!Chance(config)) continue;
             var options = config.List("Distribution").Nodes.Select(entry => (Entry: entry, Items: entry.Str("RewardType") == "Product" ? PoolItems(player, box, entry, locked) : []))
-                .Where(o => o.Entry.Str("RewardType") != "Product" || o.Items.Count > 0).ToList();
+                .Where(o => o.Entry.Str("RewardType") != "Product" || o.Items.Count > 0)
+                .Where(o => !noChampions || o.Entry.Str("BlueprintsType") != "Champions").ToList();
             if (options.Count == 0) continue;
             var (chosen, items) = Pick(options, o => o.Entry.Number("Weight"));
             int Amount(string kind) => box.Str($"Min{kind}Formula") is { } min && box.Str($"Max{kind}Formula") is { } max
